@@ -18,16 +18,16 @@
 
 | 分類 | 選型 | 角色 |
 | --- | --- | --- |
-| Runtime & Language | **React 19** + **TypeScript (Strict Mode)** | UI 框架 + 型別安全 |
-| Build Tool & Package Manager | **Vite** + **pnpm** | 開發/打包 + 套件管理 |
-| State Management | **Zustand (v5+)** | 全域輕量狀態管理 |
-| Data Fetching & Validation | **TanStack Query (v5+)** + **Zod** | 伺服器狀態管理 + 執行期強型別驗證 |
-| UI & Styling | **Tailwind CSS** + **Shadcn UI**（基於 Radix Primitives） | 樣式 + 可組合元件 |
-| Linter & Formatter | **Biome** | Rust-based 整合工具，完全替代 ESLint/Prettier |
+| Runtime & Language | **[React 19](https://github.com/react/react)** + **[TypeScript](https://github.com/microsoft/TypeScript) (Strict Mode)** | UI 框架 + 型別安全 |
+| Build Tool & Package Manager | **[Vite](https://github.com/vitejs/vite)** + **[pnpm](https://github.com/pnpm/pnpm)** | 開發/打包 + 套件管理 |
+| State Management | **[Zustand](https://github.com/pmndrs/zustand) (v5+)** | 全域輕量狀態管理 |
+| Data Fetching & Validation | **[TanStack Query](https://github.com/TanStack/query) (v5+)** + **[Zod](https://github.com/colinhacks/zod)** | 伺服器狀態管理 + 執行期強型別驗證 |
+| UI & Styling | **[Tailwind CSS](https://github.com/tailwindlabs/tailwindcss)** + **[Shadcn UI](https://github.com/shadcn-ui/ui)** （基於 [Radix Primitives](https://github.com/radix-ui/primitives)） | 樣式 + 可組合元件 |
+| Linter & Formatter | **[Biome](https://github.com/biomejs/biome)** | Rust-based 整合工具，完全替代 ESLint/Prettier |
 | Performance Monitor | **[React Doctor](https://github.com/millionco/react-doctor)** | 嚴格監控不必要的 re-render 與閉包陷阱 |
-| Unit & Integration Test | **Vitest** + **React Testing Library (RTL)** | 單元 / 整合測試 |
-| E2E Test | **Playwright** | 端對端測試（採 Page Object Model 架構） |
-| 版本控制 | **git** | — |
+| Unit & Integration Test | **[Vitest](https://github.com/vitest-dev/vitest)** + **[React Testing Library](https://github.com/testing-library/react-testing-library) (RTL)** | 單元 / 整合測試 |
+| E2E Test | **[Playwright](https://github.com/microsoft/playwright)** | 端對端測試（採 Page Object Model 架構） |
+| 版本控制 | **[git](https://github.com/git/git)** | — |
 
 ---
 
