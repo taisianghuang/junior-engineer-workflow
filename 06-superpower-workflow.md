@@ -33,6 +33,8 @@
 
 Superpowers 的 skill 多半會**自動觸發**，你不用死背指令；但了解每一步在幹嘛，你才知道它做得對不對。
 
+> 💡 **最簡單的用法**：直接叫 `/superpowers:using-superpowers`，再把你想做的事**描述清楚**就好。它會自己判斷你現在落在上面哪個工作流階段（該 brainstorm？該 write-plan？該 execute？），幫你接上對應的 skill。你只要負責「把目標講清楚」，流程它會帶——記不住底下那串指令也沒關係。
+
 ---
 
 ## [1] Spec：釐清要做什麼
@@ -111,6 +113,21 @@ Superpowers 的 skill 多半會**自動觸發**，你不用死背指令；但了
 2. **第二階段——程式品質**：命名、邊界、可讀性、有沒有違反你 `AGENT.md` 的鐵則。
 
 配合你技術棧裡的 Biome（lint/format）與 React Doctor（re-render / 閉包陷阱）一起把關。
+
+做 code review 時，值得**明確點名**要看哪些面向，避免 review 流於「看起來沒問題」：
+
+- **安全性**：輸入驗證、機密外洩、注入風險。
+- **效能瓶頸**：不必要的 re-render、N+1 查詢、沒必要的重算或大物件複製。
+- **架構邊界**：有沒有違反 `AGENT.md` 定的依賴方向（`app → features → shared`）與 `features/*` 之間只走 `index.ts` 的規則。
+- **程式碼一致性**：命名、風格、慣例是否跟既有程式一致。
+
+你可以用 Superpowers 的 review 流程，或直接用 Claude Code 內建指令：
+
+```text
+/code-review high --commit
+```
+
+`high` 是 review 力度（涵蓋更廣、可能含較不確定的發現）；`--commit` 針對當前 commit 的變更做審查。把上面四個面向寫進你的要求，review 會更聚焦。
 
 ---
 
