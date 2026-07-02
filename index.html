@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="從零建專案：初階工程師的 Agent 協作工作流程。Superpowers + Context7 的完整教學。" />
+  <title>從零建專案 · Agent 協作工作流程</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- docsify-themeable base (minimal, variable-driven) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css" />
+
+  <style>
+    :root {
+      --ink:        #16202c;
+      --ink-soft:   #37424f;
+      --muted:      #667283;
+      --paper:      #f5f6f8;
+      --surface:    #ffffff;
+      --line:       #e2e6ec;
+      --accent:     #2f5fe0;   /* blueprint blue */
+      --accent-2:   #0ea5b7;   /* teal, sparingly */
+      --panel:      #0e1621;   /* dark control-panel sidebar + code */
+      --panel-line: #1e2a38;
+      --panel-txt:  #aeb9c6;
+
+      /* docsify-themeable overrides */
+      --theme-color: var(--accent);
+      --base-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --base-font-size: 16.5px;
+      --base-line-height: 1.85;
+      --base-color: var(--ink-soft);
+      --mono-font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --heading-font-family: 'Space Grotesk', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --heading-color: var(--ink);
+      --link-color: var(--accent);
+      --content-max-width: 44rem;
+      --sidebar-width: 18rem;
+    }
+
+    body { background: var(--paper); }
+
+    /* ---------- Reading surface ---------- */
+    .content { background: var(--paper); }
+    .markdown-section {
+      padding-top: 3rem;
+      padding-bottom: 6rem;
+    }
+    .markdown-section > * { max-width: var(--content-max-width); }
+
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3 {
+      font-family: var(--heading-font-family);
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      font-weight: 600;
+    }
+    .markdown-section h1 { font-size: 2rem; line-height: 1.25; margin-top: 0.6rem; }
+    .markdown-section h2 {
+      font-size: 1.4rem;
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+    .markdown-section h3 { font-size: 1.12rem; margin-top: 2rem; color: var(--ink-soft); }
+    .markdown-section p, .markdown-section li { color: var(--ink-soft); }
+    .markdown-section a { border-bottom: 1px solid rgba(47,95,224,.28); text-decoration: none; }
+    .markdown-section a:hover { border-bottom-color: var(--accent); }
+    .markdown-section strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Tables ---------- */
+    .markdown-section table { display: table; width: 100%; border-collapse: collapse; }
+    .markdown-section th {
+      background: #eef1f6; color: var(--ink);
+      font-family: var(--heading-font-family); font-weight: 600;
+      text-align: left; border: 1px solid var(--line);
+    }
+    .markdown-section td { border: 1px solid var(--line); }
+    .markdown-section tr:nth-child(2n) td { background: #fafbfc; }
+
+    /* ---------- Callout (blockquote) ---------- */
+    .markdown-section blockquote {
+      border-left: 3px solid var(--accent);
+      background: #eef2fb;
+      color: var(--ink-soft);
+      border-radius: 0 6px 6px 0;
+      margin: 1.6rem 0; padding: 0.9rem 1.1rem;
+    }
+    .markdown-section blockquote p { margin: 0.3rem 0; }
+
+    /* ---------- Inline + block code (dark) ---------- */
+    .markdown-section code {
+      font-family: var(--mono-font-family);
+      background: #eaedf2; color: #26405e;
+      padding: 0.12em 0.4em; border-radius: 4px; font-size: 0.85em;
+    }
+    .markdown-section pre {
+      background: var(--panel);
+      border: 1px solid var(--panel-line);
+      border-radius: 10px;
+      padding: 1.05rem 1.15rem;
+      overflow: auto;
+    }
+    .markdown-section pre[data-lang]::after {
+      content: attr(data-lang);
+      position: absolute; top: 0; right: 0;
+      font-family: var(--mono-font-family); font-size: 0.65rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--panel-txt); background: #16202e;
+      padding: 0.18rem 0.55rem; border-radius: 0 10px 0 8px; opacity: 0.85;
+    }
+    .markdown-section pre > code {
+      background: transparent !important; color: #dfe6ef; padding: 0;
+      font-size: 0.86em; line-height: 1.7;
+    }
+    /* Prism token colors tuned for the dark panel */
+    .token.comment { color: #6b7a8d; font-style: italic; }
+    .token.keyword, .token.rule { color: #7aa2ff; }
+    .token.string, .token.attr-value { color: #7ee0c0; }
+    .token.function, .token.class-name { color: #ffd98a; }
+    .token.number, .token.boolean { color: #f4a3c0; }
+    .token.tag, .token.selector { color: #8fd0ff; }
+    .token.punctuation { color: #93a4b8; }
+
+    /* ---------- Sidebar: dark control panel ---------- */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--panel-line);
+      padding-top: 1.4rem;
+    }
+    .sidebar .app-name { padding: 0 1.4rem; margin-bottom: 0.6rem; }
+    .sidebar .app-name-link {
+      font-family: var(--heading-font-family); font-weight: 700;
+      color: #fff !important; font-size: 1.05rem; letter-spacing: -0.01em;
+    }
+    .sidebar .app-name-link::after {
+      content: 'agent workflow';
+      display: block; font-family: var(--mono-font-family);
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent-2); font-weight: 500; margin-top: 0.15rem;
+    }
+    .sidebar-nav { padding: 0 0.7rem; }
+    .sidebar-nav li a {
+      color: var(--panel-txt); font-size: 0.92rem;
+      padding: 0.5rem 0.7rem; border-radius: 7px; display: block;
+      border-bottom: none;
+    }
+    .sidebar-nav li a:hover { color: #fff; background: #172230; }
+    .sidebar-nav li.active > a {
+      color: #fff !important; background: #172230;
+      border-left: 2px solid var(--accent); font-weight: 500;
+    }
+    .sidebar .ch {
+      font-family: var(--mono-font-family); font-weight: 600;
+      color: var(--accent); font-size: 0.78rem;
+      margin-right: 0.55rem; opacity: 0.9;
+    }
+    .sidebar-nav li.active .ch { color: var(--accent-2); opacity: 1; }
+    .sidebar-toggle { background: transparent; }
+    .sidebar-toggle .sidebar-toggle-button { color: var(--panel-txt); }
+
+    /* search box in dark sidebar */
+    .sidebar .search { border-bottom: 1px solid var(--panel-line); margin-bottom: 0.6rem; }
+    .sidebar .search input {
+      background: #16202e; color: #dfe6ef; border: 1px solid var(--panel-line);
+      border-radius: 7px;
+    }
+    .sidebar .search .clear-button { color: var(--panel-txt); }
+    .sidebar .search .matching-post { border-bottom: 1px solid var(--panel-line); }
+    .sidebar .search p { color: var(--panel-txt); }
+
+    /* ---------- Cover: blueprint grid ---------- */
+    section.cover {
+      background:
+        linear-gradient(rgba(14,22,33,0.93), rgba(14,22,33,0.97)),
+        repeating-linear-gradient(0deg,  #0e1621 0 39px, #16273a 39px 40px),
+        repeating-linear-gradient(90deg, #0e1621 0 39px, #16273a 39px 40px);
+    }
+    section.cover .cover-main { color: #eef2f7; }
+    section.cover .cover-main h1 { font-family: var(--heading-font-family); letter-spacing: -0.02em; }
+    section.cover .cover-main h1 a { color: #fff; font-size: 3rem; }
+    section.cover .cover-main h1 small { color: var(--accent-2); font-family: var(--mono-font-family); font-weight: 500; }
+    section.cover .cover-main blockquote p { color: #c3ccd8; font-size: 1.15rem; }
+    section.cover .cover-main ul { color: #9fb0c2; }
+    section.cover .cover-main a { color: #fff; }
+    section.cover .cover-main .cover-main-btn,
+    section.cover .cover-main a.button,
+    section.cover .cover-main p:last-child a {
+      border-radius: 8px; font-weight: 600; border: 1px solid var(--accent);
+    }
+    section.cover .cover-main p:last-child a:first-child {
+      background: var(--accent); color: #fff;
+    }
+
+    /* ---------- Pagination (prev / next) ---------- */
+    .pagination-item-label { font-family: var(--heading-font-family); }
+    .docsify-pagination-container { border-top: 1px solid var(--line); }
+
+    @media (max-width: 768px) {
+      section.cover .cover-main h1 a { font-size: 2.1rem; }
+      .markdown-section h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">載入中…</div>
+
+  <script>
+    window.$docsify = {
+      name: '從零建專案',
+      repo: 'taisianghuang/junior-engineer-workflow',
+      loadSidebar: true,
+      coverpage: true,
+      onlyCover: false,
+      homepage: '00-index.md',
+      subMaxLevel: 2,
+      auto2top: true,
+      maxLevel: 3,
+      relativePath: true,
+      search: {
+        placeholder: '搜尋教學…',
+        noData: '找不到結果',
+        depth: 3
+      },
+      pagination: {
+        previousText: '上一篇',
+        nextText: '下一篇',
+        crossChapter: true,
+        crossChapterText: true
+      }
+    };
+  </script>
+
+  <!-- docsify core -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <!-- plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+  <!-- prism syntax components -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-typescript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-jsx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-tsx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-markdown.min.js"></script>
+</body>
+</html>
