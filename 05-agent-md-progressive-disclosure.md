@@ -13,7 +13,8 @@ Agent 的上下文（context window）是有限的。如果你把整套架構規
 **漸進式揭露的原則**：`AGENT.md` 只放「入口 + 索引 + 最重要的鐵則」，細節放在 `docs/architecture/` 底下分檔，需要時才叫 agent 去讀對應那一份。
 
 ```
-AGENT.md（薄薄一層入口，隨時載入）
+CLAUDE.md（agent 行為守則，隨時載入）   ← 管「怎麼動手」
+AGENT.md （專案內容入口，隨時載入）      ← 管「做什麼、去哪讀」
    │  「詳細規範見 docs/architecture/…」
    ▼
 docs/architecture/           （需要時才讀）
@@ -63,6 +64,81 @@ Zod / Tailwind / Shadcn UI / Biome / Vitest + RTL / Playwright
 ```
 
 > 重點：`AGENT.md` 不解釋細節，它**指路**。細節在 `docs/architecture/`。
+
+---
+
+## CLAUDE.md：約束 agent 的「行為」（跟 AGENT.md 分工）
+
+`AGENT.md` 管的是**專案內容**（這是什麼、技術棧、架構鐵則、去哪讀細節）。但還有一類東西跟專案內容無關，而是「agent 動手時該有的紀律」——例如「先想清楚再寫」「只做被要求的事」「改動要外科手術式、不要順手亂改」。這些**行為守則**放進另一份 `CLAUDE.md`，跟 `AGENT.md` 分工：
+
+| 檔案 | 管什麼 | 換專案還能沿用嗎 |
+| --- | --- | --- |
+| `AGENT.md` / `AGENTS.md` | 專案**內容**：架構、技術棧、邊界、docs 索引（WHAT／指路） | 大多要重寫 |
+| `CLAUDE.md` | agent **行為**：怎麼思考、怎麼動手（HOW to act） | 幾乎可以直接帶著走 |
+
+> 為什麼分開：行為守則跟專案內容正交。分成兩檔，你換到下一個專案時 `CLAUDE.md` 幾乎原封不動就能用，只需重寫 `AGENT.md`。
+
+下面這份是可以直接抄的 `CLAUDE.md` 範本，重點在**限制 agent 的行為**、擋掉初階最常見的「過度發揮」：
+
+````markdown
+# Claude Agent Configuration
+
+This file contains **agent behavioral rules** — how the agent should think and act.
+
+For the **project's main content** (architecture, skills, workflows, conventions), refer to [AGENTS.md](AGENTS.md).
+
+---
+
+# Agent Behavioral Rules
+
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+
+## 1. Think Before Coding
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them — don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+## 2. Simplicity First
+**Minimum code that solves the problem. Nothing speculative.**
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility"/"configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+## 3. Surgical Changes
+**Touch only what you must. Clean up only your own mess.**
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken. Match existing style.
+- If you notice unrelated dead code, mention it — don't delete it.
+- Remove only the imports/vars/functions YOUR changes made unused.
+- The test: every changed line should trace to the user's request.
+
+## 4. Language for User-Facing Confirmation
+**Use Traditional Chinese (繁體中文) for anything that needs the user's review or confirmation** — issues, PR descriptions/comments, plans, specs, decision points, clarifying questions, summaries.
+Code, code comments, commit messages, and internal logs stay in English unless told otherwise.
+
+## 5. Goal-Driven Execution
+**Define success criteria. Loop until verified.**
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+```
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+---
+
+**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come *before* implementation rather than after mistakes.
+````
+
+> 這五條的共同精神：**先想再寫、只做該做的、動最小的刀、要你確認的事用中文講、把任務變成可驗證的目標**。它跟 `AGENT.md` 的架構鐵則一搭一唱——一個管「做什麼」，一個管「怎麼做」。
 
 ---
 
@@ -155,10 +231,11 @@ function useUsers() {
 
 ## 這一步的產出
 
-1. 一份很薄、只指路的 `AGENT.md`。
-2. `docs/architecture/` 底下一組分主題的規範文件。
-3. `docs/architecture/patterns/` 裡的 correct / against 對照。
-4. `src/` 裡最小可運行的範例檔（資料夾不再是空的）。
+1. 一份很薄、只指路的 `AGENT.md`（專案內容）。
+2. 一份約束 agent 行為的 `CLAUDE.md`（行為守則，可跨專案沿用）。
+3. `docs/architecture/` 底下一組分主題的規範文件。
+4. `docs/architecture/patterns/` 裡的 correct / against 對照。
+5. `src/` 裡最小可運行的範例檔（資料夾不再是空的）。
 
 ---
 

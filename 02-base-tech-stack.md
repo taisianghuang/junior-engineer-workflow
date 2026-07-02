@@ -24,7 +24,7 @@
 | Data Fetching & Validation | **TanStack Query (v5+)** + **Zod** | 伺服器狀態管理 + 執行期強型別驗證 |
 | UI & Styling | **Tailwind CSS** + **Shadcn UI**（基於 Radix Primitives） | 樣式 + 可組合元件 |
 | Linter & Formatter | **Biome** | Rust-based 整合工具，完全替代 ESLint/Prettier |
-| Performance Monitor | **React Doctor** | 嚴格監控不必要的 re-render 與閉包陷阱 |
+| Performance Monitor | **[React Doctor](https://github.com/millionco/react-doctor)** | 嚴格監控不必要的 re-render 與閉包陷阱 |
 | Unit & Integration Test | **Vitest** + **React Testing Library (RTL)** | 單元 / 整合測試 |
 | E2E Test | **Playwright** | 端對端測試（採 Page Object Model 架構） |
 | 版本控制 | **git** | — |
@@ -33,7 +33,7 @@
 
 ## 每個選型在解決什麼問題
 
-**React 19 + TypeScript (Strict)**：Strict Mode 不是可選的裝飾，它會逼你把每個型別講清楚。初階工程師最容易被 `any` 害到，Strict 幫你擋掉。
+**React 19 + TypeScript Strict Mode**：不是可選的裝飾，它會逼你把每個型別講清楚。初階工程師最容易被 `any` 害到，Strict 幫你擋掉。
 
 **Vite + pnpm**：Vite 開發啟動快、HMR 快；pnpm 用 symlink 省磁碟、裝得快，且對 monorepo 友善。
 
@@ -48,8 +48,8 @@
 
 **Biome**：一個 Rust 工具同時做 lint + format，取代 ESLint + Prettier 兩套設定與外掛地獄，速度快很多。
 
-**React Doctor**：監控效能問題，尤其是「不必要的 re-render」與「閉包陷阱」（closure trap，例如在 `useEffect` 裡抓到過期的 state 值）。
-> ⚠️ 小提醒：這類 re-render 監控工具的**確切套件名稱**請在安裝時用 Context7 或官網再確認一次（`use context7`），避免裝錯 package。
+**React Doctor**（[millionco/react-doctor](https://github.com/millionco/react-doctor)）：監控效能問題，尤其是「不必要的 re-render」與「閉包陷阱」（closure trap，例如在 `useEffect` 裡抓到過期的 state 值）。
+> ⚠️ 小提醒：安裝前用 Context7 或[官方 repo](https://github.com/millionco/react-doctor) 再確認一次**當前版本的用法**（`use context7`），這類工具改版時 API 常變。
 
 **Vitest + RTL**：Vitest 與 Vite 共用設定、跑得快；RTL 強調「像使用者一樣測試」——測行為而非測實作細節。
 
@@ -59,7 +59,7 @@
 
 ## 版本注意事項
 
-- 表格裡標了 **v5+**、**React 19** 這種版本，是因為**大版本間 API 差很多**。這正是要裝 Context7 的原因：讓 agent 拿到「你這個版本」的文件，而不是舊寫法。
+- 表格裡標了 **v5+** 與 **React 19** 這種版本，是因為**大版本間 API 差很多**。這正是要裝 Context7 的原因：讓 agent 拿到「你這個版本」的文件，而不是舊寫法。
 - 開始寫任何一段用到這些函式庫的 code 前，養成習慣：`use context7` 先確認當前版本用法。
 
 ---

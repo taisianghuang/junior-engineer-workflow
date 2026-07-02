@@ -1,6 +1,6 @@
 # 03 · 需求 vs 架構的缺口分析
 
-> 目標：用 Superpowers 的 `using-superpowers` / brainstorming 流程，把你的真實需求講清楚，然後**逐項比對**第 2 篇的基礎技術棧夠不夠。缺口就查 Context7 找候選方案，由你決策；沒缺口就直接往下。
+> 目標：用 Superpowers 的 `using-superpowers` / `brainstorming` 流程，把你的真實需求講清楚，然後**逐項比對**第 2 篇的基礎技術棧夠不夠。缺口就查 Context7 找候選方案，由你決策；沒缺口就直接往下。
 
 ---
 
