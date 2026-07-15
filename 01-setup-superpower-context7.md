@@ -129,6 +129,44 @@ Context7 會自動辨識你講的函式庫、抓對應版本的文件、塞進 a
 
 ---
 
+## 加碼（選配）：awesome-design-md — DESIGN.md 設計系統 skill
+
+除了「方法論」（Superpowers）與「最新文件」（Context7），還有一塊常被初階工程師忽略：**視覺一致性**。agent 很會刻功能，但每個畫面的顏色、間距、字級、互動常常各做各的，最後拼起來很雜。
+
+[**awesome-design-md**](https://github.com/VoltAgent/awesome-design-md)（VoltAgent 維護，MIT 授權）就是補這一塊的。它是一份精選的 **`DESIGN.md`** 集合。
+
+| | awesome-design-md |
+| --- | --- |
+| 類型 | 一份**純文字設計系統**（`DESIGN.md`）語料庫，非套件、無需安裝工具 |
+| 給 agent 的能力 | 讓 agent 讀一份設計規範，產出**風格一致**的 UI |
+| 內容 | 73+ 個知名品牌（Stripe、Vercel、Shopify、Claude…）拆解出的設計系統，含色票、字體、元件規格、排版與互動準則 |
+| 由來 | `DESIGN.md` 是 Google Stitch 提出的格式——一份給 AI agent 讀、用來產一致 UI 的純文字設計文件 |
+
+### 怎麼裝、怎麼用
+
+它不是傳統「安裝」，而是**把一份 `DESIGN.md` 放進專案根目錄，再叫 agent 遵守它**：
+
+```text
+1. 到 https://github.com/VoltAgent/awesome-design-md 挑一個接近你想要風格的品牌，
+   複製它的 DESIGN.md（或當靈感自己改一份）。
+
+2. 存成專案根目錄的 DESIGN.md。
+
+3. 在 CLAUDE.md / AGENT.md 加一條規則，讓 agent 每次寫 UI 都先讀它。
+```
+
+在 `CLAUDE.md`（或 `AGENT.md`）加規則，讓它像 Context7 一樣自動生效：
+
+```markdown
+## 設計規範
+所有 UI（顏色、間距、字級、圓角、互動、動畫節奏）一律遵守根目錄的 `DESIGN.md`。
+需要新元件或樣式時，先讀 `DESIGN.md` 對齊既有 token，不要自己另創一套風格。
+```
+
+這樣它會和第 2 篇的 **Tailwind + Shadcn + Motion** 搭起來：Shadcn 給你能改的元件、Motion 給你動畫、`DESIGN.md` 給 agent 一致的品味基準。
+
+---
+
 ## 常見問題
 
 - **`/plugin` 指令找不到？** 確認你的 Claude Code 版本夠新，plugin 系統是較新的功能。
@@ -137,4 +175,4 @@ Context7 會自動辨識你講的函式庫、抓對應版本的文件、塞進 a
 
 ---
 
-> 兩個工具就緒後，翻到 [`02-base-tech-stack.md`](./02-base-tech-stack.md)，認識我們的預設技術棧。
+> 工具就緒後（Superpowers、Context7，選配再加 awesome-design-md），翻到 [`02-base-tech-stack.md`](./02-base-tech-stack.md)，認識我們的預設技術棧。

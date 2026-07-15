@@ -23,6 +23,7 @@
 | State Management | **[Zustand](https://github.com/pmndrs/zustand) (v5+)** | 全域輕量狀態管理 |
 | Data Fetching & Validation | **[TanStack Query](https://github.com/TanStack/query) (v5+)** + **[Zod](https://github.com/colinhacks/zod)** | 伺服器狀態管理 + 執行期強型別驗證 |
 | UI & Styling | **[Tailwind CSS](https://github.com/tailwindlabs/tailwindcss)** + **[Shadcn UI](https://github.com/shadcn-ui/ui)** （基於 [Radix Primitives](https://github.com/radix-ui/primitives)） | 樣式 + 可組合元件 |
+| Animation | **[Motion](https://motion.dev/)**（[motiondivision/motion](https://github.com/motiondivision/motion)，前身 Framer Motion） | 宣告式動畫、手勢、layout / scroll 過場 |
 | Linter & Formatter | **[Biome](https://github.com/biomejs/biome)** | Rust-based 整合工具，完全替代 ESLint/Prettier |
 | Performance Monitor | **[React Doctor](https://github.com/millionco/react-doctor)** | 嚴格監控不必要的 re-render 與閉包陷阱 |
 | Unit & Integration Test | **[Vitest](https://github.com/vitest-dev/vitest)** + **[React Testing Library](https://github.com/testing-library/react-testing-library) (RTL)** | 單元 / 整合測試 |
@@ -45,6 +46,9 @@
 **Zod**：在「執行期」驗證資料形狀。API 回傳的 JSON 不保證符合你的 TypeScript 型別（型別只在編譯期存在），Zod 在執行期真的去檢查，並能反推出 TS 型別。搭 TanStack Query 是黃金組合。
 
 **Tailwind + Shadcn UI**：Tailwind 用 utility class 快速寫樣式；Shadcn 不是傳統元件庫，而是把「基於 Radix 的無樣式元件 + Tailwind 樣式」直接複製進你的專案，你完全擁有那份 code，可任意改。
+
+**Motion**（[motion.dev](https://motion.dev/)，前身 Framer Motion，React 套件名就叫 `motion`）：宣告式的 React 動畫函式庫。用 `<motion.div>` 加上 `animate` / `whileHover` / `layout` 這類 prop 就能做出動畫、手勢、進退場與 layout 過場，不必手刻 keyframe。它採 hybrid engine，盡量把動畫交給瀏覽器原生 API 跑，兼顧效能與流暢度。
+> ⚠️ 從舊教學遷移時注意：import 來源已從 `framer-motion` 改成 `motion/react`。動手前一樣 `use context7` 確認當前版本用法。
 
 **Biome**：一個 Rust 工具同時做 lint + format，取代 ESLint + Prettier 兩套設定與外掛地獄，速度快很多。
 
