@@ -12,8 +12,8 @@
 | # | 章節 |
 | --- | --- |
 | 00 | 目錄與總覽 |
-| 01 | 安裝 Superpowers Skill 與 Context7 MCP |
-| 02 | 基礎前端技術棧（Known-Good Default） |
+| 01 | 安裝 Superpowers Skill 與 Context7 MCP（選配 awesome-design-md 設計 skill） |
+| 02 | 基礎前端技術棧（Known-Good Default，含 Motion 動畫） |
 | 03 | 需求 vs 架構的缺口分析 |
 | 04 | 規劃資料夾結構與架構邊界 |
 | 05 | 用漸進式揭露規劃 AGENT.md 與 docs/architecture |

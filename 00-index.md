@@ -39,8 +39,8 @@
 | # | 檔案 | 一句話 |
 | --- | --- | --- |
 | 0 | 本篇 `00-index.md` | 總覽、前置需求、學習地圖 |
-| 1 | [`01-setup-superpower-context7.md`](./01-setup-superpower-context7.md) | 安裝 Superpowers skill 與 Context7 MCP（其實丟 GitHub 給 agent 裝就好） |
-| 2 | [`02-base-tech-stack.md`](./02-base-tech-stack.md) | 基礎前端技術棧：一份「已知良好」的預設 |
+| 1 | [`01-setup-superpower-context7.md`](./01-setup-superpower-context7.md) | 安裝 Superpowers skill 與 Context7 MCP（選配再加 awesome-design-md 設計 skill） |
+| 2 | [`02-base-tech-stack.md`](./02-base-tech-stack.md) | 基礎前端技術棧：一份「已知良好」的預設（含 Motion 動畫） |
 | 3 | [`03-requirement-gap-analysis.md`](./03-requirement-gap-analysis.md) | 用 `/using-superpowers` 描述需求，比對基礎架構夠不夠，不夠就查 Context7 決策 |
 | 4 | [`04-folder-structure-boundaries.md`](./04-folder-structure-boundaries.md) | 讓 agent 查文件、規劃資料夾結構與清楚的架構邊界 |
 | 5 | [`05-agent-md-progressive-disclosure.md`](./05-agent-md-progressive-disclosure.md) | 用漸進式揭露規劃 AGENT.md、docs/architecture，並寫範例與 correct/against pattern |
